@@ -100,3 +100,27 @@
 
 - Não foi possível inspecionar o conteúdo binário do `.xlsx` por leitura de texto; a confirmação visual do resultado do sorteio para Paulo Henrique Neves depende de abrir a planilha no Excel com recálculo habilitado.
 - O script temporário `recalc_tmp.ps1` não permanece versionado, exigindo reconstrução do fluxo caso seja necessário repetir o recálculo.
+
+## Registro 2026-12-21 — Cópia reduzida `sm_sorteio_hospitais.xlsx` (32 pessoas, 2 hospitais)
+
+### Descobertas
+
+- Foi solicitada uma derivação da planilha `sorteio_internato_emerg_urg_hospitais.xlsx` com identidade funcional preservada (lógica de sorteio individual, rodadas, normalização tolerante/neutra e o sistema de espaçamento já existente), alterando apenas a capacidade e as opções de hospital.
+- A nova planilha `sm_sorteio_hospitais.xlsx` atende até 32 pessoas e possui duas opções: Orizonti (20 vagas) e Socor (12 vagas), totalizando 32 vagas.
+- Diferente da planilha do internato (três preferências ordenadas), a nova versão trabalha com apenas duas opções, mantendo a mesma mecânica interna de normalização de respostas.
+
+### Alterações
+
+- Criada `sm_sorteio_hospitais.xlsx` como cópia adaptada de `sorteio_internato_emerg_urg_hospitais.xlsx`, com limite de 32 inscritos e duas opções de hospital (Orizonti 20, Socor 12).
+- Criada `sm_sorteio_hospitais_mock.xlsx` para testes isolados, contendo apenas um participante com espaçamento irregular e os demais registros normalizados, seguindo o mesmo padrão de cenário controlado usado no mock do internato.
+- Durante a geração/validação foram usados os scripts temporários `build_sm_tmp.py` e `recalc_tmp.ps1`, que não permanecem no repositório versionado.
+
+### Validação
+
+- A entrega foi verificada pela presença dos dois arquivos gerados (`sm_sorteio_hospitais.xlsx` e `sm_sorteio_hospitais_mock.xlsx`) e pelo fluxo de construção/recálculo executado no ambiente de origem.
+- A versão mock mantém os dados fictícios isolados, sem contaminar a planilha oficial.
+
+### Limitações
+
+- Como nos registros anteriores, não foi possível inspecionar diretamente o conteúdo binário dos `.xlsx` por leitura de texto; a confirmação visual das fórmulas e do sorteio com 32 pessoas depende de abrir os arquivos no Excel com recálculo habilitado.
+- Os scripts temporários `build_sm_tmp.py` e `recalc_tmp.ps1` não permanecem versionados, exigindo reconstruir o fluxo caso seja necessário regenerar ou recalcular essas planilhas.
