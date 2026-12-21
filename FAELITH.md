@@ -50,3 +50,29 @@
 
 - Não foi possível inspecionar diretamente o conteúdo binário das planilhas `.xlsx` por leitura de texto; a confirmação do comportamento final das fórmulas depende de abrir os arquivos no Excel com recálculo habilitado.
 - Os scripts temporários de geração podem não permanecer versionados, exigindo reconstrução do fluxo em regenerações futuras.
+
+## Registro 2026-12-21 — Garantia efetiva da normalização tolerante também no par CERSAM/Hospitais
+
+### Descobertas
+
+- O pedido concluído exigia que a mesma garantia já aplicada ao sorteio do internato valesse literalmente também para o par CERSAM/Hospitais, ou seja, que a normalização tolerante de respostas (espaços extras, NBSP, tabulação e variações de maiúsculas/minúsculas) ficasse de fato garantida nos quatro arquivos: `sorteio_cersam_hospitais.xlsx`, `sorteio_cersam_hospitais_mock.xlsx`, `sorteio_internato_emerg_urg_hospitais.xlsx` e `sorteio_internato_emerg_urg_hospitais_mock.xlsx`.
+- A garantia é de comportamento: a opção escolhida deve ser reconhecida de forma neutra, sem conceder prioridade nem alterar a ordem de sorteio; ela não deve existir apenas como documentação ou fórmula inativa.
+- O par CERSAM/Hospitais mantém duas opções (CERSAM e Hospitais), 64 respostas e 32 vagas para cada opção; o par do internato mantém três preferências ordenadas e alocação individual com 65 vagas.
+
+### Alterações
+
+- A garantia foi aplicada/verificada nos quatro workbooks por meio dos scripts temporários `guarantee_tmp.py` e `recalc_tmp.ps1`, executados durante a conclusão da tarefa.
+- As planilhas oficiais e as versões mock foram tratadas em conjunto, preservando o isolamento dos dados fictícios nas versões `_mock`.
+- Os scripts `guarantee_tmp.py` e `recalc_tmp.ps1` eram ferramentas temporárias de construção/recálculo e não fazem parte do estado final versionado do repositório.
+
+### Validação
+
+- A validação foi feita pelo fluxo de aplicação da garantia seguido de recálculo das planilhas no ambiente de origem.
+- O escopo validado abrange os dois pares de arquivos (oficial e mock), não apenas o sorteio do internato.
+- A lógica de vagas e a neutralidade da normalização (sem prioridade por variantes de escrita) permanecem as decisões anteriores do projeto.
+
+### Limitações
+
+- Não foi possível inspecionar diretamente o conteúdo binário dos arquivos `.xlsx` por leitura de texto; a confirmação independente do resultado depende de abrir os quatro arquivos no Excel com recálculo habilitado e testar respostas com espaços/variantes.
+- Como os scripts temporários não permanecem no repositório, uma nova verificação ou correção da garantia exige reconstruir ou reaproveitar esse fluxo.
+- O pedido original era conciso e se referia ao par de planilhas de forma implícita; a interpretação adotada foi aplicar a garantia aos quatro arquivos citados.
