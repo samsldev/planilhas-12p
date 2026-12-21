@@ -76,3 +76,27 @@
 - Não foi possível inspecionar diretamente o conteúdo binário dos arquivos `.xlsx` por leitura de texto; a confirmação independente do resultado depende de abrir os quatro arquivos no Excel com recálculo habilitado e testar respostas com espaços/variantes.
 - Como os scripts temporários não permanecem no repositório, uma nova verificação ou correção da garantia exige reconstruir ou reaproveitar esse fluxo.
 - O pedido original era conciso e se referia ao par de planilhas de forma implícita; a interpretação adotada foi aplicar a garantia aos quatro arquivos citados.
+
+## Registro 2026-12-21 — Cenário de teste controlado na planilha mock do internato
+
+### Descobertas
+
+- A versão `sorteio_internato_emerg_urg_hospitais_mock.xlsx` passou a servir como cenário controlado para verificar a neutralidade da normalização: apenas um participante, Paulo Henrique Neves, mantém espaçamento irregular no nome/resposta, enquanto os demais registros ficam formatados e normalizados.
+- O número de concorrentes cuja primeira preferência é Socor foi dobrado nesse cenário, mantendo a pergunta de teste: mesmo com espaçamento, o participante não deve receber prioridade e deve disputar a vaga de Socor como qualquer outro inscrito.
+- A planilha oficial `sorteio_internato_emerg_urg_hospitais.xlsx` não foi alterada por esse ajuste; a regra neutra de normalização (sem prioridade por variantes de escrita) segue válida para todos os arquivos.
+
+### Alterações
+
+- Ajustado o conteúdo de respostas de `sorteio_internato_emerg_urg_hospitais_mock.xlsx` para conter um único caso com espaçamento (Paulo Henrique Neves) e o restante normalizado.
+- Dobrada a quantidade de respostas com primeira preferência Socor nessa versão mock, para observar a disputa pela vaga.
+- O recálculo foi apoiado pelo script temporário `recalc_tmp.ps1`, que não permanece no repositório versionado.
+
+### Validação
+
+- A alteração foi aplicada apenas na versão mock e recalculada no ambiente de origem; a versão oficial permaneceu intacta.
+- A lógica de vagas (Odilon 35, Hospital Luxemburgo 20, Socor 10) e a alocação individual permanecem inalteradas.
+
+### Limitações
+
+- Não foi possível inspecionar o conteúdo binário do `.xlsx` por leitura de texto; a confirmação visual do resultado do sorteio para Paulo Henrique Neves depende de abrir a planilha no Excel com recálculo habilitado.
+- O script temporário `recalc_tmp.ps1` não permanece versionado, exigindo reconstrução do fluxo caso seja necessário repetir o recálculo.
