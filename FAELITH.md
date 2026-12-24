@@ -124,3 +124,25 @@
 
 - Como nos registros anteriores, não foi possível inspecionar diretamente o conteúdo binário dos `.xlsx` por leitura de texto; a confirmação visual das fórmulas e do sorteio com 32 pessoas depende de abrir os arquivos no Excel com recálculo habilitado.
 - Os scripts temporários `build_sm_tmp.py` e `recalc_tmp.ps1` não permanecem versionados, exigindo reconstruir o fluxo caso seja necessário regenerar ou recalcular essas planilhas.
+
+## Registro 2026-12-23 — Retomada de execução e script temporário `fallback_tmp.py`
+
+### Descobertas
+
+- A retomada ("continue de onde parou!") produziu apenas o script temporário `fallback_tmp.py` como artefato da execução.
+- Nenhum dos workbooks do sorteio (oficial ou mock) foi alterado nessa retomada, segundo o estado atual do diretório.
+- O `fallback_tmp.py` não está presente na árvore de trabalho atual, reforçando o padrão do projeto de scripts temporários de construção/recálculo não versionados.
+
+### Alterações
+
+- Registrada a existência de `fallback_tmp.py` como script temporário da retomada, sem mudança observável nas planilhas `sorteio_cersam_hospitais*`, `sorteio_internato_emerg_urg_hospitais*` e `sm_sorteio_hospitais*`.
+
+### Validação
+
+- Confirmado por inspeção do diretório do projeto que `fallback_tmp.py` não permanece disponível e que os oito arquivos de planilha previstos continuam presentes.
+- As regras anteriores de vagas, alocação individual e normalização neutra permanecem válidas e inalteradas.
+
+### Limitações
+
+- O conteúdo e a finalidade exata de `fallback_tmp.py` não puderam ser verificados, pois o arquivo não existe mais no repositório; sua reconstrução depende de recuperar o fluxo anterior.
+- Permanece pendente a confirmação no Excel, com recálculo habilitado, do comportamento das fórmulas das planilhas já geradas.
